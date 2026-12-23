@@ -28,8 +28,7 @@ jobs:
 
       - name: Build
         run: dotnet build --no-restore
-
- test:
+  test:
     name: Tests
     needs: Build
     runs-on: ubuntu-latest
