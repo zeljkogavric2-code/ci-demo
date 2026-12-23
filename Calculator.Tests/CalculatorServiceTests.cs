@@ -32,6 +32,6 @@ public class CalculatorServiceTests
     {
         Assert.Throws<DivideByZeroException>(() =>
             _calculator.Divide(10, 0));
-       
+
     }
 }
