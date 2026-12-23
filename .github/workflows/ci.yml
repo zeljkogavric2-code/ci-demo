@@ -11,7 +11,8 @@ permissions:
   contents: read
 
 jobs:
-  build_and_test:
+  build:
+    name: Build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -28,6 +29,19 @@ jobs:
       - name: Build
         run: dotnet build --no-restore
 
+ test:
+    name: Tests
+    needs: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.x'
+      
       - name: Test
-        run: dotnet test --no-build
+        run: dotnet test
     
